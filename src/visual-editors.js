@@ -101,7 +101,6 @@ export class RemoteCardEditor extends HTMLElement {
     const defaults = { ...Object.fromEntries(toggles), illustration_theme: "auto" };
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
       this._form.computeHelper = (s) => (["entity", "media_player", "swipe", "zoom"].includes(s.name) ? t(this._hass, this._config, `${s.name}_helper`) : undefined);
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
@@ -117,10 +116,15 @@ export class RemoteCardEditor extends HTMLElement {
       this._dataDeps = [this._config];
       this._form.data = data;
     }
-    const deps = [lang(this._hass, this._config)];
-    if (!sameDeps(this._schemaDeps, deps)) {
-      this._schemaDeps = deps;
-      this._form.schema = this._schema();
+    // The schema carries translated option labels: it is set again when they change too, e.g. once the language's
+    // translations have loaded after a first render in English, with a new label function so that the field names
+    // are translated again as well.
+    const schema = this._schema();
+    const schemaKey = JSON.stringify([lang(this._hass, this._config), schema]);
+    if (this._schemaKey !== schemaKey) {
+      this._schemaKey = schemaKey;
+      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
+      this._form.schema = schema;
     }
   }
 }
