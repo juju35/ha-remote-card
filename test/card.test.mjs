@@ -577,3 +577,41 @@ test("no fixed width decides the pill's place: only the dot-only rule at 200 px 
   assert.match(css, /\.titles\.pill-dot \.pill \.t \{ position: absolute;/);
   assert.match(css, /@container rc-card \(max-width: 200px\) \{ \.pill \{ padding: 4px; \} \.pill \.t \{ position: absolute;/);
 });
+
+test("editor: the schema and labels are set again once the language's translations load", () => {
+  const ed = new rc.RemoteCardEditor();
+  ed.setConfig({ entity: "remote.x", language: "fr" });
+  const hass = makeHass();
+  ed.hass = hass;
+  const first = ed._form.schema;
+  const label = ed._form.computeLabel;
+  // A state change with nothing new: the form is left alone.
+  ed.hass = hass;
+  assert.equal(ed._form.schema, first);
+  // The French table filled in after a first render (as when its file loads): new schema and label function.
+  const saved = rc.STRINGS.fr.lang_auto;
+  rc.STRINGS.fr.lang_auto = "Automatique (chargé)";
+  try {
+    ed.hass = hass;
+    assert.notEqual(ed._form.schema, first);
+    assert.notEqual(ed._form.computeLabel, label);
+    assert.ok(JSON.stringify(ed._form.schema).includes("Automatique (chargé)"));
+  } finally {
+    rc.STRINGS.fr.lang_auto = saved;
+  }
+});
+
+test("charter: no filled button — keys, OK and app buttons are outlined on a see-through face, at rest and active", () => {
+  for (const Card of [rc.RemoteCard, rc.RemoteMiniCard]) {
+    const css = html(newCard({ entity: "remote.living_room_apple_tv" }, makeHass(), Card)).replace(/<\/?style>/g, "");
+    for (const [, sel, body] of css.matchAll(/([^{}]*(?:\.key|\.ok|\.app)\b[^{}]*)\{([^}]*)\}/g)) {
+      // Hover faces, what sits inside a button (an app's initial) and the frosted buttons on the banner aside.
+      if (/:hover|\.initial|\.banner|\.night \.hbtns/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    assert.match(css, /--rc-btn-line: color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
+    assert.match(css, /--rc-ring: color-mix\(in srgb, var\(--rc-fg\) 60%, transparent\)/);
+    if (Card === rc.RemoteCard) assert.match(css, /\.app \{[^}]*border-radius: 18px[^}]*\}/);
+  }
+});

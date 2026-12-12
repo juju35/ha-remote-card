@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.6 - 2026-12-10
+
+### Fixes
+- Translations: a card built before its language had loaded (masonry view, a cached view, a cold start of the Home Assistant app) now switches to its language once the file is in, instead of staying in English; a language file that fails to load is fetched again a few times; the language picked in Home Assistant is fetched at once too. The visual editor's labels and options follow as well.
+- Buttons follow the ha-* charter: the keys, OK and the app buttons have a slightly stronger outline on a see-through face (the app buttons lose their tinted face and get rounder), an accent face and outline on hover, and the active one an accent outline.
+
 ## 1.2.5 - 2026-12-10
 
 ### Fixes

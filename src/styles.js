@@ -8,12 +8,17 @@ export const BASE_STYLE = `
           --rc-idle: var(--secondary-text-color, #9e9e9e);
           --rc-glass: color-mix(in srgb, var(--primary-text-color) 3%, transparent);
           --rc-glass-hover: color-mix(in srgb, var(--primary-text-color) 7%, transparent);
-          --rc-ring: color-mix(in srgb, var(--rc-fg) 75%, transparent);
+          --rc-ring: color-mix(in srgb, var(--rc-fg) 60%, transparent);
+          /* Buttons (ha-* charter): an 18 % outline at rest; on hover an accent face at 8 % and an accent outline at 40 %. */
+          --rc-btn-line: color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent);
+          --rc-btn-hover: color-mix(in srgb, var(--rc-fg) 8%, transparent);
+          --rc-btn-hover-line: color-mix(in srgb, var(--rc-fg) 40%, transparent);
           --rc-line: color-mix(in srgb, var(--primary-text-color) 14%, transparent);
           --rc-accent-text: var(--rc-fg); }
   ha-card.dark { --rc-fg: var(--rc-accent-light); }
   /* Resolved on the card, so that they follow its --rc-fg. */
-  ha-card { --rc-accent-text: var(--rc-fg); --rc-ring: color-mix(in srgb, var(--rc-fg) 75%, transparent); }
+  ha-card { --rc-accent-text: var(--rc-fg); --rc-ring: color-mix(in srgb, var(--rc-fg) 60%, transparent);
+            --rc-btn-hover: color-mix(in srgb, var(--rc-fg) 8%, transparent); --rc-btn-hover-line: color-mix(in srgb, var(--rc-fg) 40%, transparent); }
   :host { display: block; min-width: 0; --rc-natural-width: 360px; }
   :host::before { content: ""; display: grid; grid-template-columns: minmax(0, var(--rc-natural-width)); height: 0; }
   ha-card { overflow: hidden; container: rc-card / inline-size; position: relative; }
@@ -43,10 +48,10 @@ export const BASE_STYLE = `
   .warning { padding: 16px; color: color-mix(in srgb, var(--warning-color, #ffa600) 50%, var(--primary-text-color)); }
   /* Keys: outlined smoked glass, never filled; the accent marks an active state (on, muted, playing). */
   .key { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; color: var(--primary-text-color);
-         background: transparent; border: 1px solid var(--rc-line); border-radius: 50%; width: 48px; height: 48px; flex: none;
+         background: transparent; border: 1px solid var(--rc-btn-line); border-radius: 50%; width: 48px; height: 48px; flex: none;
          touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
          transition: background-color .15s ease, transform .1s ease, color .2s ease, border-color .2s ease; }
-  .key:hover { background: var(--rc-glass-hover); }
+  .key:hover { background: var(--rc-btn-hover); border-color: var(--rc-btn-hover-line); }
   .key:active, .key.pressed { transform: scale(.93); color: var(--rc-accent-text); border-color: var(--rc-ring); }
   .key.on { color: var(--rc-accent-text); border-color: var(--rc-ring); }
   .key.small { width: 40px; height: 40px; }
@@ -117,7 +122,7 @@ export const FULL_STYLE = `
                  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
                  border-radius: 50%; transition: background-color .15s ease; }
   .dpad .arrow .icon { width: 28px; height: 28px; transition: transform .1s ease, color .15s ease; }
-  .dpad .arrow:hover { background: var(--rc-glass-hover); }
+  .dpad .arrow:hover { background: var(--rc-btn-hover); }
   .dpad .arrow:active .icon, .dpad .arrow.pressed .icon { transform: scale(.85); color: var(--rc-accent-text); }
   .dpad .arrow:focus-visible { outline: 2px solid var(--primary-color, var(--rc-accent)); outline-offset: -4px; }
   .dpad .up { top: 2%; left: 30%; width: 40%; height: 28%; }
@@ -126,10 +131,10 @@ export const FULL_STYLE = `
   .dpad .right { right: 2%; top: 30%; width: 28%; height: 40%; }
   .dpad .ok { all: unset; position: absolute; left: 31%; top: 31%; width: 38%; height: 38%; border-radius: 50%; box-sizing: border-box;
               display: grid; place-items: center; cursor: pointer; font-size: 15px; font-weight: 600; letter-spacing: .04em;
-              color: var(--primary-text-color); background: transparent; border: 1px solid var(--rc-line);
+              color: var(--primary-text-color); background: transparent; border: 1px solid var(--rc-btn-line);
               touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
               transition: background-color .15s ease, transform .1s ease, color .15s ease, border-color .15s ease; }
-  .dpad .ok:hover { background: var(--rc-glass-hover); }
+  .dpad .ok:hover { background: var(--rc-btn-hover); border-color: var(--rc-btn-hover-line); }
   .dpad .ok:active, .dpad .ok.pressed { transform: scale(.94); color: var(--rc-accent-text); border-color: var(--rc-ring); }
   .dpad .ok:focus-visible { outline: 2px solid var(--primary-color, var(--rc-accent)); outline-offset: 2px; }
   .controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
@@ -137,7 +142,7 @@ export const FULL_STYLE = `
   /* Rockers: volume and channel, one outlined pill each. */
   .rocker { display: flex; align-items: center; gap: 0; padding: 0 2px; border-radius: 26px; border: 1px solid var(--rc-line); background: transparent; }
   .rocker .key { background: transparent; border-color: transparent; }
-  .rocker .key:hover { background: var(--rc-glass-hover); }
+  .rocker .key:hover { background: var(--rc-btn-hover); border-color: transparent; }
   .rocker .key.on, .rocker .key.pressed { border-color: transparent; }
   .rocker .label { font-size: 11px; font-weight: 500; color: var(--secondary-text-color); letter-spacing: .05em; padding: 0 2px; min-width: 2ch; text-align: center; }
   .transport { display: flex; justify-content: center; align-items: center; gap: 10px; }
@@ -153,10 +158,10 @@ export const FULL_STYLE = `
   .popup-body { overflow-y: auto; padding: 0 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .group-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary-text-color); padding: 6px 6px 2px; }
   .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
-  .app { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; cursor: pointer; min-width: 0;
-         background: var(--rc-glass); border: 1px solid var(--rc-line); font-size: 13px; transition: background-color .15s ease; }
-  .app:hover { background: var(--rc-glass-hover); }
-  .app.on { border-color: var(--rc-ring); color: var(--rc-accent-text); }
+  .app { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 18px; cursor: pointer; min-width: 0;
+         background: transparent; border: 1px solid var(--rc-btn-line); font-size: 13px; font-weight: 500; transition: background-color .15s ease; }
+  .app:hover { background: var(--rc-btn-hover); border-color: var(--rc-btn-hover-line); }
+  .app.on { border-color: var(--rc-ring); color: color-mix(in srgb, var(--rc-fg) 40%, var(--primary-text-color, #212121)); }
   .app:focus-visible { outline: 2px solid var(--primary-color, var(--rc-accent)); outline-offset: 2px; }
   .app span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .app ha-icon { --mdc-icon-size: 18px; width: 18px; height: 18px; flex: none; color: var(--rc-accent-text); }
