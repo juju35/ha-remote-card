@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - 2026-12-23
+
+### Features
+- **Denon AVR Plus** (custom integration, `denonavr_plus`): Denon and Marantz receivers set up with it are detected, and the D-pad, OK, back and menu go through its `denonavr_plus.send_command` action, whether its remote entity is enabled or not (#26).
+
+### Fixes
+- `integration: denonavr` on a Denon AVR Plus receiver no longer fails with "Action denonavr.get_command not found": the card uses the integration the receiver is set up with (#26).
+
 ## 1.3.0 - 2026-12-23
 
 ### Features
