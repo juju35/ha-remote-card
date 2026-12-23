@@ -43,6 +43,8 @@ export const serviceKeys = (service, field, values, extra) => ({
   ...Object.fromEntries(ALL_BUT_POWER.map((k, i) => [k, typeof values[i] === "string" ? call(service, { [field]: values[i] }, extra) : (values[i] ?? null)])),
 });
 
+export const denonPath = (code) => `/goform/formiPhoneAppDirect.xml?${code}`;
+
 export const INTEGRATIONS = {
   apple_tv: {
     name: "Apple TV",
@@ -142,6 +144,32 @@ export const INTEGRATIONS = {
     logo: "__IMG_FILE:kodi.png__",
     keys: serviceKeys("kodi.call_method", "method", [
       ...["Input.Up", "Input.Down", "Input.Left", "Input.Right", "Input.Select", "Input.Back", "Input.Home", "Input.ContextMenu"],
+      ...[MP("volume_up"), MP("volume_down"), MUTE],
+      ...[null, null],
+      ...[MP("media_play_pause"), MP("media_previous_track"), MP("media_next_track")],
+    ]),
+  },
+  // AV receivers: their own on-screen menu, volume, sources. No channels.
+  // Denon and Marantz: denonavr.get_command sends the path of the receiver's web remote.
+  denonavr: {
+    name: "Denon / Marantz",
+    logo: "__IMG_FILE:denon.png__",
+    receiver: true,
+    keys: serviceKeys("denonavr.get_command", "command", [
+      ...["MNCUP", "MNCDN", "MNCLT", "MNCRT", "MNENT", "MNRTN"].map(denonPath),
+      ...[null, denonPath("MNMEN%20ON")],
+      ...[MP("volume_up"), MP("volume_down"), MUTE],
+      ...[null, null],
+      ...[MP("media_play_pause"), MP("media_previous_track"), MP("media_next_track")],
+    ]),
+  },
+  yamaha: {
+    name: "Yamaha",
+    logo: "__IMG_FILE:yamaha.png__",
+    receiver: true,
+    keys: serviceKeys("yamaha.menu_cursor", "cursor", [
+      ...["up", "down", "left", "right", "select", "return"],
+      ...[null, null],
       ...[MP("volume_up"), MP("volume_down"), MUTE],
       ...[null, null],
       ...[MP("media_play_pause"), MP("media_previous_track"), MP("media_next_track")],

@@ -182,8 +182,13 @@ export const isNight = (hass, config) => {
   return !!hass?.themes?.darkMode;
 };
 
+// An AV receiver: by its integration, else by the device class of a media player alone (Onkyo, MusicCast,
+// HEOS…): with a remote (Harmony, Broadlink…), the receiver may only be the TV's sound.
+export const isReceiver = (hass, ctx) => !!INTEGRATIONS[ctx.integration]?.receiver || (ctx.integration === "generic" && !ctx.remote && hass?.states?.[ctx.mp]?.attributes?.device_class === "receiver");
+
 // The device drawn next to the TV, from the integration and the device's model: [box, remote].
-export const sceneDevice = (ctx) => {
+export const sceneDevice = (ctx, receiver) => {
+  if (receiver) return ["receiver", "tv"];
   const model = `${ctx.device?.manufacturer || ""} ${ctx.device?.model || ""} ${ctx.device?.name || ""}`.toLowerCase();
   switch (ctx.integration) {
     case "apple_tv":
@@ -214,6 +219,7 @@ export const RC_BOXES = {
   roku: `<rect class="rc-box" x="152" y="70" width="22" height="10" rx="3.2"/><rect class="rc-roku" x="174" y="72" width="2.6" height="4.6" rx=".8"/><circle class="rc-dot" cx="163" cy="75" r=".6"/>`,
   freebox: `<rect class="rc-box" x="147" y="72" width="33" height="8" rx="1.6"/><rect class="rc-box-top" x="148" y="72" width="31" height="1.2" rx=".6"/><rect class="rc-free" x="155" y="75.2" width="8" height="2" rx=".4"/>`,
   kodi: `<rect class="rc-pc" x="151" y="67" width="26" height="13" rx="1.8"/><rect class="rc-pc-top" x="152" y="67" width="24" height="1.6" rx=".8"/><circle class="rc-dot blue" cx="173" cy="76" r=".7"/>`,
+  receiver: `<path class="rc-avr-foot" d="M147.5 79h5v1h-5zM173.5 79h5v1h-5z"/><rect class="rc-box" x="145" y="64" width="36" height="15" rx="1.4"/><rect class="rc-box-top" x="146" y="64" width="34" height="1.3" rx=".6"/><rect class="rc-avr-screen" x="155" y="67.6" width="16" height="4.4" rx=".6"/><path class="rc-avr-text" d="M157 69.8h7M166 69.8h3"/><circle class="rc-avr-knob" cx="150" cy="71" r="3.1"/><circle class="rc-avr-knob" cx="176" cy="71" r="3.1"/><path class="rc-avr-mark" d="M150 68.6v1.6M176 68.6v1.6"/><path class="rc-avr-keys" d="M156 75.4h14"/>`,
   // Plugged at the back of the TV: they hang under its bottom right corner.
   fire_stick: `<rect class="rc-stick" x="124" y="61.5" width="5.5" height="11" rx="1.6"/><circle class="rc-dot blue" cx="126.75" cy="70.4" r=".55"/>`,
   chromecast: `<path class="rc-cable" d="M127 62v3"/><circle class="rc-cast" cx="127" cy="69" r="4.6"/><circle class="rc-cast-in" cx="127" cy="69" r="1.6"/>`,
@@ -360,6 +366,9 @@ export const BANNER_STYLE = `
   .rc-stick { fill: #1d1e22; } .rc-cast { fill: #f1f1ee; stroke: #c9c9c4; stroke-width: .5; } .rc-cast-in { fill: #d9d9d4; }
   .night .rc-cast { fill: #c2c4c6; }
   .rc-cable { stroke: #3a3e46; stroke-width: 1; }
+  .rc-avr-foot { fill: #0c0d0f; } .rc-avr-screen { fill: #0a1420; } .rc-avr-knob { fill: #34363c; stroke: #55585f; stroke-width: .5; }
+  .rc-avr-mark { stroke: #d5d8dd; stroke-width: .6; stroke-linecap: round; } .rc-avr-keys { stroke: #55585f; stroke-width: .9; stroke-dasharray: 1.6 1.2; }
+  .rc-avr-text { stroke: #7fd0ff; stroke-width: 1.3; } .s-off .rc-avr-text, .s-alert .rc-avr-text { opacity: 0; }
   .rc-dot { fill: #fff; opacity: .7; } .rc-dot.green { fill: #76b900; opacity: 1; } .rc-dot.blue { fill: #4fc3f7; opacity: 1; }
   .s-off .rc-dot, .s-alert .rc-dot { opacity: 0; }
   .rc-remote-edge { fill: rgba(255,255,255,.18); }
