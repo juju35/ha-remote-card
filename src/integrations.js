@@ -43,7 +43,15 @@ export const serviceKeys = (service, field, values, extra) => ({
   ...Object.fromEntries(ALL_BUT_POWER.map((k, i) => [k, typeof values[i] === "string" ? call(service, { [field]: values[i] }, extra) : (values[i] ?? null)])),
 });
 
-export const denonPath = (code) => `/goform/formiPhoneAppDirect.xml?${code}`;
+// The cursor and setup menu codes of Denon and Marantz receivers, each sent as `format` makes it.
+export const denonKeys = (service, format) =>
+  serviceKeys(service, "command", [
+    ...["MNCUP", "MNCDN", "MNCLT", "MNCRT", "MNENT", "MNRTN"].map(format),
+    ...[null, format("MNMEN ON")],
+    ...[MP("volume_up"), MP("volume_down"), MUTE],
+    ...[null, null],
+    ...[MP("media_play_pause"), MP("media_previous_track"), MP("media_next_track")],
+  ]);
 
 export const INTEGRATIONS = {
   apple_tv: {
@@ -155,13 +163,16 @@ export const INTEGRATIONS = {
     name: "Denon / Marantz",
     logo: "__IMG_FILE:denon.png__",
     receiver: true,
-    keys: serviceKeys("denonavr.get_command", "command", [
-      ...["MNCUP", "MNCDN", "MNCLT", "MNCRT", "MNENT", "MNRTN"].map(denonPath),
-      ...[null, denonPath("MNMEN%20ON")],
-      ...[MP("volume_up"), MP("volume_down"), MUTE],
-      ...[null, null],
-      ...[MP("media_play_pause"), MP("media_previous_track"), MP("media_next_track")],
-    ]),
+    keys: denonKeys("denonavr.get_command", (code) => `/goform/formiPhoneAppDirect.xml?${encodeURIComponent(code)}`),
+  },
+  // The Denon AVR Plus custom integration has no get_command: its send_command takes the bare code, on any of the
+  // receiver's media players. Its remote entity is disabled by default, so the keys do not go through it.
+  denonavr_plus: {
+    name: "Denon AVR Plus",
+    logo: "__IMG_FILE:denon.png__",
+    receiver: true,
+    replaces: "denonavr",
+    keys: denonKeys("denonavr_plus.send_command", (code) => code),
   },
   yamaha: {
     name: "Yamaha",

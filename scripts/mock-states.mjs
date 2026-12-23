@@ -79,6 +79,8 @@ const LIST = [
     "playing",
     { friendly_name: "Cinema AVR", device_class: "receiver", supported_features: 19901, source_list: ["TV Audio", "Blu-ray", "Game", "Online Music"], source: "Online Music", is_volume_muted: false, volume_level: 0.45 },
   ],
+  ["remote.loft_receiver", "denonavr_plus", "dev_denon_plus", "on", { friendly_name: "Loft AVR Remote", supported_features: 0 }],
+  ["media_player.loft_receiver", "denonavr_plus", "dev_denon_plus", "on", { friendly_name: "Loft AVR", device_class: "receiver", supported_features: 3468, source_list: ["TV Audio", "Game"], source: "Game", is_volume_muted: false }],
   ["media_player.den_yamaha", "yamaha", "dev_yamaha", "on", { friendly_name: "Den Receiver", supported_features: 3468, source_list: ["HDMI1", "HDMI2"], source: "HDMI1", is_volume_muted: false }],
 ];
 
@@ -97,6 +99,7 @@ const DEVICES = {
   dev_fire: ["Attic Fire TV", "Amazon", "Fire TV Stick"],
   dev_kodi: ["Studio Kodi", "Kodi", ""],
   dev_denon: ["Cinema AVR", "Denon", "AVR"],
+  dev_denon_plus: ["Loft AVR", "Denon", "AVR"],
   dev_yamaha: ["Den Receiver", "Yamaha", "RX-V"],
 };
 export const devices = Object.fromEntries(Object.entries(DEVICES).map(([id, [name, manufacturer, model]]) => [id, { id, name, manufacturer, model }]));

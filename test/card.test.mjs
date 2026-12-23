@@ -474,6 +474,28 @@ test("the brand logo is a badge on the header pastille, full and mini, illustrat
   }
 });
 
+test("Denon AVR Plus: the bare codes through its own service, with or without its remote (#26)", () => {
+  const h = makeHass();
+  const id = "media_player.loft_receiver";
+  const send = (command) => ["denonavr_plus", "send_command", { entity_id: id, command }];
+  const noRemote = makeHass();
+  noRemote.states = { ...h.states };
+  delete noRemote.states["remote.loft_receiver"];
+  // Picked by its remote or its media player, and with the core integration forced.
+  for (const [hass, config] of [
+    [h, { entity: "remote.loft_receiver" }],
+    [h, { entity: id }],
+    [h, { entity: "remote.loft_receiver", media_player: id, integration: "denonavr" }],
+    [noRemote, { entity: id }],
+  ]) {
+    assert.equal(rc.resolve(hass, config).integration, "denonavr_plus");
+    for (const [key, code] of Object.entries({ up: "MNCUP", down: "MNCDN", left: "MNCLT", right: "MNCRT", ok: "MNENT", back: "MNRTN", menu: "MNMEN ON" }))
+      assert.deepEqual(plain(call("denonavr_plus", key, hass, config)), send(code));
+    assert.match(html(newCard(config, hass)), /class="rc-avr-screen"/);
+  }
+  assert.equal(rc.resolve(h, { entity: id, integration: "generic" }).integration, "generic");
+});
+
 test("AV receivers: the cursor through the service of their integration, no channels, their own icon and picture (#26)", () => {
   const h = makeHass();
   const denon = { entity: "media_player.cinema_receiver" };

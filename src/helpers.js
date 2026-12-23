@@ -60,7 +60,9 @@ export const resolve = (hass, config) => {
   if (remote && !mp) mp = sibling(remote, "media_player");
   if (mp && !remote) remote = sibling(mp, "remote");
   const platform = ents[remote]?.platform || ents[mp]?.platform;
-  const integration = INTEGRATIONS[config.integration] ? config.integration : INTEGRATIONS[platform] ? platform : "generic";
+  // `integration: denonavr` on a Denon AVR Plus receiver: the services of the core integration are not there.
+  const forced = INTEGRATIONS[config.integration] && INTEGRATIONS[platform]?.replaces !== config.integration;
+  const integration = forced ? config.integration : INTEGRATIONS[platform] ? platform : "generic";
   const device = hass?.devices?.[ents[remote]?.device_id || ents[mp]?.device_id];
   // An integration without entity (Freebox Player): the card works from `integration` alone.
   const standalone = !!INTEGRATIONS[integration].standalone && config.integration === integration;
