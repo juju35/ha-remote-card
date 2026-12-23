@@ -21,10 +21,12 @@
   <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/roku.png" alt="Roku" width="48">&nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/amazon.png" alt="Fire TV" width="48">&nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/freebox.png" alt="Freebox Player" width="48">&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/kodi.png" alt="Kodi" width="48">
+  <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/kodi.png" alt="Kodi" width="48">&nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/denon-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/denon.png" alt="Denon and Marantz" width="48"></picture>&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/yamaha.png" alt="Yamaha" width="48">
 </p>
 
-A Lovelace **remote control** for your TVs and streaming boxes in Home Assistant: a large round **D-pad** with OK, back, home and menu, **volume** and mute, **channels**, play / pause and previous / next, power, and a popup of **app shortcuts and sources** — with what is playing right in the header.
+A Lovelace **remote control** for your TVs, streaming boxes and AV receivers in Home Assistant: a large round **D-pad** with OK, back, home and menu, **volume** and mute, **channels**, play / pause and previous / next, power, and a popup of **app shortcuts and sources** — with what is playing right in the header.
 
 The card finds the TV's `remote` and `media_player` entities on the same device and detects the integration from them, then sends every key the way that integration expects it: a remote command, a service of the integration or a media player action. Any key can be remapped with `commands`.
 
@@ -37,7 +39,7 @@ The card finds the TV's `remote` and `media_player` entities on the same device 
 ## Features
 
 - Two cards: a full **Remote Card** (`custom:remote-card`) and a compact **Remote Mini Card** (`custom:remote-mini-card`)
-- Header: a round icon in the state's color with the **brand logo** of the integration as a small badge (Apple TV, Android TV, Philips, Samsung, LG, Roku, Fire TV, Freebox, Kodi), the TV's name with the **status pill** at the right of its line, **what is playing** (app · title, with dancing bars while it plays) and a progress bar, the **power** key on the right, outlined in the accent color while the TV is on
+- Header: a round icon in the state's color with the **brand logo** of the integration as a small badge (Apple TV, Android TV, Philips, Samsung, LG, Roku, Fire TV, Freebox, Kodi, Denon / Marantz, Yamaha), the TV's name with the **status pill** at the right of its line, **what is playing** (app · title, with dancing bars while it plays) and a progress bar, the **power** key on the right, outlined in the accent color while the TV is on
 - Large round **D-pad**: up, down, left, right and OK; optional **swipe gestures** (swipe to move, tap to press)
 - Back, home and menu keys on the same row as the **volume** rocker (− | mute | +, the mute key in the accent color while muted) when the card is wide enough, a **channel** rocker when the TV has channels, play / pause, previous and next
 - Outlined keys, never filled: the accent color rings the key pressed or active
@@ -65,6 +67,8 @@ The card finds the TV's `remote` and `media_player` entities on the same device 
 | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/amazon.png" alt="" width="16"> [Android Debug Bridge](https://www.home-assistant.io/integrations/androidtv/) (core, `androidtv`) — Fire TV, Android boxes | `media_player` | `androidtv.adb_command`: `UP`, `CENTER`, `BACK`, `HOME`, `MENU`, `VOLUME_UP`, `MUTE`, channel key events…; transport through the media player |
 | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/freebox.png" alt="" width="16"> [Freebox Player](https://github.com/Pouzor/freebox_player) (custom, `freebox_player`) — Révolution, Delta, mini 4K | `integration: freebox_player` (no entity) | `freebox_player.remote`: `up`, `ok`, `back`, `home`, `options` (menu), `vol_inc`, `mute`, `prgm_inc`, `play`, `power`… |
 | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/kodi.png" alt="" width="16"> [Kodi](https://www.home-assistant.io/integrations/kodi/) (core, `kodi`) | `media_player` | `kodi.call_method`: `Input.Up`, `Input.Select`, `Input.Back`, `Input.Home`, `Input.ContextMenu` (menu); volume, mute and transport through the media player |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/denon-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/denon.png" alt="" width="16"></picture> [Denon and Marantz AV receivers](https://www.home-assistant.io/integrations/denonavr/) (core, `denonavr`) | `media_player` | `denonavr.get_command` with the receiver's cursor codes: `MNCUP`, `MNENT` (OK), `MNRTN` (back), `MNMEN ON` (menu: the setup menu, closed with back); volume, mute, sources and transport through the media player |
+| <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/images/yamaha.png" alt="" width="16"> [Yamaha AV receivers](https://www.home-assistant.io/integrations/yamaha/) (core, `yamaha`) | `media_player` | `yamaha.menu_cursor`: `up`, `select` (OK), `return` (back); volume, mute, sources and transport through the media player |
 | Any other media player | `media_player` | Power, volume, mute, play / pause, previous and next through the media player; add the other keys with `commands` |
 
 Power turns the TV on or off from its current state, through the media player when it supports it, else the remote (a Philips TV is turned on by its remote). Volume, mute, play / pause, previous and next sent through the media player are shown only when the player supports them.
@@ -176,7 +180,7 @@ zoom: true
 |---|---|---|---|
 | `entity` | both | First TV remote | `remote` entity of the TV or box (or its `media_player` when it has no remote) |
 | `media_player` | both | Same device | Media player shown (what is playing, sources, volume, power state); found on the remote's device when left out |
-| `integration` | both | Detected | Forces the key mapping: `apple_tv`, `androidtv_remote`, `philips_js`, `samsungtv`, `webostv`, `roku`, `androidtv`, `freebox_player`, `kodi` or `generic` (media player only) |
+| `integration` | both | Detected | Forces the key mapping: `apple_tv`, `androidtv_remote`, `philips_js`, `samsungtv`, `webostv`, `roku`, `androidtv`, `freebox_player`, `kodi`, `denonavr`, `yamaha` or `generic` (media player only) |
 | `title` | both | Device name | Card title |
 | `illustration` | both | `true` | Illustrated header: a living room with the TV, the integration's box and remote on a shelf; the screen shows the state (off, home screen, what is playing, paused). `false` keeps the classic header |
 | `illustration_theme` | both | `auto` | `day`, `night`, or `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme) |
@@ -230,6 +234,11 @@ The sources and apps popup, at the top of the card (the app playing highlighted)
 |---|---|---|
 | Light | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/screenshots/card-popup.png" alt="card popup" width="360"> | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/screenshots/card-android-tv-light.png" alt="card android tv light" width="360"> |
 | Dark | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/screenshots/card-popup-dark.png" alt="card popup dark" width="360"> | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/screenshots/card-android-tv.png" alt="card android tv dark" width="360"> |
+
+| | AV receiver |
+|---|---|
+| Light | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/screenshots/card-receiver.png" alt="card receiver" width="360"> |
+| Dark | <img src="https://raw.githubusercontent.com/juju35/ha-remote-card/main/screenshots/card-receiver-dark.png" alt="card receiver dark" width="360"> |
 
 The mini card, and its detailed view after a click on the detail button:
 
@@ -316,7 +325,7 @@ Contributions for additional languages are welcome!
 
 ## Credits
 
-The integration logos come from the [Home Assistant brands](https://github.com/home-assistant/brands) repository; they are trademarks of their owners. This project is not affiliated with Apple, Google, Philips, Samsung, LG, Roku, Amazon, Free, the Kodi Foundation or the authors of these integrations.
+The integration logos come from the [Home Assistant brands](https://github.com/home-assistant/brands) repository; they are trademarks of their owners. This project is not affiliated with Apple, Google, Philips, Samsung, LG, Roku, Amazon, Free, the Kodi Foundation, Denon, Marantz, Yamaha or the authors of these integrations.
 
 ## License
 

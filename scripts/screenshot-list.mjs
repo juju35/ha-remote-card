@@ -20,6 +20,7 @@ export const shots = [
   ...pair("card-philips", "remote-card", 400, PHILIPS, {}, "dark"),
   ...pair("card-popup", "remote-card", 400, ATV, { clicks: [POPUP] }),
   ...pair("card-android-tv", "remote-card", 400, { entity: "remote.office_shield" }, {}, "dark"),
+  ...pair("card-receiver", "remote-card", 400, { entity: "media_player.cinema_receiver" }),
   ...pair("mini-card", "remote-mini-card", 380, ATV),
   ...pair("mini-card-philips", "remote-mini-card", 380, PHILIPS, {}, "dark"),
   ...pair("mini-card-zoom", "remote-mini-card", 400, ATV, { clicks: [".zoom"] }),

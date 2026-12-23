@@ -5,7 +5,7 @@
  * Lovelace remote control for TVs and streaming boxes: a round D-pad with OK, back / home / menu, volume, channels,
  * transport keys, and a popup of app shortcuts and sources, with what is playing. The integration is detected from the
  * `remote` and `media_player` entities (Apple TV, Android TV Remote, Philips TV, Samsung, LG webOS, Roku, Android Debug
- * Bridge, Kodi) or set with `integration` (Freebox Player), and each key is sent the way that integration expects it;
+ * Bridge, Kodi, Denon / Marantz and Yamaha AV receivers) or set with `integration` (Freebox Player), and each key is sent the way that integration expects it;
  * `commands` overrides any of them.
  */
 
@@ -34,6 +34,8 @@ export const ICONS = {
     "M18,7V4A2,2 0 0,0 16,2H8A2,2 0 0,0 6,4V7H5V13L8,19V22H16V19L19,13V7H18M8,4H16V7H14V5H13V7H11V5H10V7H8V4Z",
   apps: "M16,20H20V16H16M16,14H20V10H16M10,8H14V4H10M16,8H20V4H16M10,14H14V10H10M4,14H8V10H4M4,20H8V16H4M10,20H14V16H10M4,8H8V4H4V8Z",
   tv: "M21,17H3V5H21M21,3H3A2,2 0 0,0 1,5V17A2,2 0 0,0 3,19H8V21H16V19H21A2,2 0 0,0 23,17V5A2,2 0 0,0 21,3Z",
+  receiver:
+    "M20,7H4A2,2 0 0,0 2,9V15A2,2 0 0,0 4,17H5V18C5,18.6 5.4,19 6,19H8C8.6,19 9,18.6 9,18V17H15V18C15,18.6 15.4,19 16,19H18C18.6,19 19,18.6 19,18V17H20A2,2 0 0,0 22,15V9A2,2 0 0,0 20,7M14,12H4V10H14V12M18,13A2,2 0 0,1 16,11A2,2 0 0,1 18,9A2,2 0 0,1 20,11A2,2 0 0,1 18,13M6,15H4V14H6V15M10,15H8V14H10V15M14,15H12V14H14V15Z",
   tv_play: "M21,3H3C1.89,3 1,3.89 1,5V17A2,2 0 0,0 3,19H8V21H16V19H21A2,2 0 0,0 23,17V5C23,3.89 22.1,3 21,3M21,17H3V5H21M16,11L9,15V7",
   close:
     "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 - 2026-12-23
+
+### Features
+- AV receivers: **Denon and Marantz** (`denonavr`) and **Yamaha** (`yamaha`) are detected like the TVs. The D-pad, OK and back drive the receiver's on-screen menu, and menu opens the setup menu on Denon and Marantz; volume, mute, sources and transport go through the media player (#26).
+- The header draws a receiver under the TV, with its own icon, for these two integrations and for any media player whose device class is *receiver*.
+
 ## 1.2.6 - 2026-12-10
 
 ### Fixes

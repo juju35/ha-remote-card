@@ -474,6 +474,32 @@ test("the brand logo is a badge on the header pastille, full and mini, illustrat
   }
 });
 
+test("AV receivers: the cursor through the service of their integration, no channels, their own icon and picture (#26)", () => {
+  const h = makeHass();
+  const denon = { entity: "media_player.cinema_receiver" };
+  const send = (command) => ["denonavr", "get_command", { entity_id: "media_player.cinema_receiver", command: `/goform/formiPhoneAppDirect.xml?${command}` }];
+  assert.equal(rc.resolve(h, denon).integration, "denonavr");
+  for (const [key, code] of Object.entries({ up: "MNCUP", down: "MNCDN", left: "MNCLT", right: "MNCRT", ok: "MNENT", back: "MNRTN", menu: "MNMEN%20ON" }))
+    assert.deepEqual(plain(call("denonavr", key, h, denon)), send(code));
+  assert.deepEqual(plain(call("denonavr", "volume_up", h, denon)), ["media_player", "volume_up", { entity_id: "media_player.cinema_receiver" }]);
+  const yamaha = { entity: "media_player.den_yamaha" };
+  assert.deepEqual(plain(call("yamaha", "ok", h, yamaha)), ["yamaha", "menu_cursor", { entity_id: "media_player.den_yamaha", cursor: "select" }]);
+  assert.deepEqual(plain(call("yamaha", "back", h, yamaha))[2].cursor, "return");
+  for (const config of [denon, yamaha]) {
+    const out = html(newCard(config, h));
+    assert.match(out, /class="dpad"/);
+    assert.match(out, /class="rc-avr-screen"/);
+    assert.doesNotMatch(out, /data-key="(channel_up|home)"/);
+  }
+  assert.doesNotMatch(html(newCard(yamaha, h)), /data-key="menu"/);
+  // Another receiver, a media player alone: drawn as a receiver too; a TV is not.
+  const other = makeHass({}, { entities: { ...h.entities, "media_player.den_yamaha": { ...h.entities["media_player.den_yamaha"], platform: "onkyo" } } });
+  assert.doesNotMatch(html(newCard(yamaha, other)), /class="rc-avr-screen"/);
+  other.states = { ...h.states, "media_player.den_yamaha": { ...h.states["media_player.den_yamaha"], attributes: { ...h.states["media_player.den_yamaha"].attributes, device_class: "receiver" } } };
+  assert.match(html(newCard(yamaha, other)), /class="rc-avr-screen"/);
+  assert.doesNotMatch(html(newCard({ entity: "media_player.lounge_lg" }, h)), /class="rc-avr-screen"/);
+});
+
 test("illustrated header: the screen and the icon follow the state, the box follows the integration, day or night", () => {
   const atv = html(newCard({ entity: "remote.living_room_apple_tv" }));
   assert.match(atv, /class="banner s-play"/);

@@ -19,7 +19,7 @@ for (const card of [
   {
     type: "remote-card",
     name: "Remote Card",
-    description: "Remote control for TVs and streaming boxes: D-pad, back, home, menu, volume, channels, transport, sources and apps (Apple TV, Android TV, Philips, Samsung, LG, Roku, Fire TV, Freebox, Kodi).",
+    description: "Remote control for TVs, streaming boxes and AV receivers: D-pad, back, home, menu, volume, channels, transport, sources and apps (Apple TV, Android TV, Philips, Samsung, LG, Roku, Fire TV, Freebox, Kodi, Denon, Marantz, Yamaha).",
   },
   { type: "remote-mini-card", name: "Remote Mini Card", description: "Compact remote: power, now playing, play / pause and volume, unfolding into the full remote." },
 ]) {

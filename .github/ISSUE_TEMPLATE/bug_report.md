@@ -25,7 +25,7 @@ If applicable, add screenshots to help explain your problem.
 - Home Assistant version:
 - Browser:
 - Card version:
-- TV or streaming box (brand, model) and integration (Apple TV, Android TV Remote, Philips TV, Samsung, LG webOS, Roku, Android Debug Bridge, Kodi…):
+- TV, streaming box or AV receiver (brand, model) and integration (Apple TV, Android TV Remote, Philips TV, Samsung, LG webOS, Roku, Android Debug Bridge, Kodi, Denon, Yamaha…):
 
 **Card configuration:**
 ```yaml

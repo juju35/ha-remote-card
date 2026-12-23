@@ -72,6 +72,14 @@ const LIST = [
   ["media_player.lounge_lg", "webostv", "dev_lg", "on", { friendly_name: "Lounge TV", device_class: "tv", supported_features: 24509, source_list: ["Live TV", "HDMI 1", "Netflix"], source: "Live TV", is_volume_muted: true }],
   ["media_player.attic_fire_tv", "androidtv", "dev_fire", "paused", { friendly_name: "Attic Fire TV", supported_features: 21437, app_name: "Prime Video", source_list: ["Prime Video", "Netflix"] }],
   ["media_player.studio_kodi", "kodi", "dev_kodi", "playing", { friendly_name: "Studio Kodi", supported_features: 155359, media_title: "Morning Jazz", media_artist: "Studio Band", is_volume_muted: false }],
+  [
+    "media_player.cinema_receiver",
+    "denonavr",
+    "dev_denon",
+    "playing",
+    { friendly_name: "Cinema AVR", device_class: "receiver", supported_features: 19901, source_list: ["TV Audio", "Blu-ray", "Game", "Online Music"], source: "Online Music", is_volume_muted: false, volume_level: 0.45 },
+  ],
+  ["media_player.den_yamaha", "yamaha", "dev_yamaha", "on", { friendly_name: "Den Receiver", supported_features: 3468, source_list: ["HDMI1", "HDMI2"], source: "HDMI1", is_volume_muted: false }],
 ];
 
 export const states = Object.fromEntries(
@@ -88,6 +96,8 @@ const DEVICES = {
   dev_lg: ["Lounge TV", "LG", "OLED"],
   dev_fire: ["Attic Fire TV", "Amazon", "Fire TV Stick"],
   dev_kodi: ["Studio Kodi", "Kodi", ""],
+  dev_denon: ["Cinema AVR", "Denon", "AVR"],
+  dev_yamaha: ["Den Receiver", "Yamaha", "RX-V"],
 };
 export const devices = Object.fromEntries(Object.entries(DEVICES).map(([id, [name, manufacturer, model]]) => [id, { id, name, manufacturer, model }]));
 

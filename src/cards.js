@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 import { ICONS } from "./core.js";
 import { DPAD, F, INTEGRATIONS, OFF_STATES, REPEATABLE, REPEAT_DELAY_MS, REPEAT_EVERY_MS, SWIPE_PX, logoOf } from "./integrations.js";
-import { BANNER_STYLE, available, esc, firstEntity, isNight, keySpec, morph, progress, resolve, sceneDevice, sceneSvg, serviceCall, stateKey, supports, svgIcon, t, textWidth } from "./helpers.js";
+import { BANNER_STYLE, available, esc, firstEntity, isNight, isReceiver, keySpec, morph, progress, resolve, sceneDevice, sceneSvg, serviceCall, stateKey, supports, svgIcon, t, textWidth } from "./helpers.js";
 import { BASE_STYLE, FULL_STYLE, MINI_STYLE, sameDeps, watchOutside } from "./styles.js";
 
 export let rcUid = 0;
@@ -365,7 +365,7 @@ export class RemoteCard extends HTMLElement {
     // The brand logo of the integration as a white badge at the bottom right of the pastille.
     const logo = logoOf(ctx.integration);
     const badge = logo ? `<span class="brand-badge" title="${esc(INTEGRATIONS[ctx.integration].name)}"><img src="${logo}" alt=""></span>` : "";
-    const icon = `<span class="type-icon${m.status ? ` ${m.status}` : ""}">${svgIcon(ICONS.tv)}${badge}</span>`;
+    const icon = `<span class="type-icon${m.status ? ` ${m.status}` : ""}">${svgIcon(isReceiver(this._hass, ctx) ? ICONS.receiver : ICONS.tv)}${badge}</span>`;
     // The status pill right after the title, in the icon's colour.
     const pill = m.known ? `<span class="pill ${m.status || "on"}" title="${esc(m.state)}"><span class="dot"></span><span class="t">${esc(m.state)}</span></span>` : "";
     const titles = `<div class="titles"${more}>
@@ -382,7 +382,7 @@ export class RemoteCard extends HTMLElement {
 
   // The picture of the banner: what the TV's screen shows, the box and the remote of the integration.
   _scene(ctx, m) {
-    const [box, remote] = sceneDevice(ctx);
+    const [box, remote] = sceneDevice(ctx, isReceiver(this._hass, ctx));
     const mode = !m.on ? "off" : m.playing || m.paused || m.buffering || m.title ? "show" : "home";
     return sceneSvg(this._uid, { mode, paused: m.paused, pic: m.pic, pct: m.progress?.pct, ambilight: ctx.integration === "philips_js", box, remote });
   }
