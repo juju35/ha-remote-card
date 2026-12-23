@@ -5,8 +5,8 @@
  * Lovelace remote control for TVs and streaming boxes: a round D-pad with OK, back / home / menu, volume, channels,
  * transport keys, and a popup of app shortcuts and sources, with what is playing. The integration is detected from the
  * `remote` and `media_player` entities (Apple TV, Android TV Remote, Philips TV, Samsung, LG webOS, Roku, Android Debug
- * Bridge, Kodi, Denon / Marantz and Yamaha AV receivers) or set with `integration` (Freebox Player), and each key is sent the way that integration expects it;
- * `commands` overrides any of them.
+ * Bridge, Kodi, Denon / Marantz and Yamaha AV receivers) or set with `integration` (Freebox Player), and each key is
+ * sent the way that integration expects it; `commands` overrides any of them.
  */
 
 export const VERSION = "__VERSION__";

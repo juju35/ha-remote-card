@@ -498,6 +498,10 @@ test("AV receivers: the cursor through the service of their integration, no chan
   other.states = { ...h.states, "media_player.den_yamaha": { ...h.states["media_player.den_yamaha"], attributes: { ...h.states["media_player.den_yamaha"].attributes, device_class: "receiver" } } };
   assert.match(html(newCard(yamaha, other)), /class="rc-avr-screen"/);
   assert.doesNotMatch(html(newCard({ entity: "media_player.lounge_lg" }, h)), /class="rc-avr-screen"/);
+  // A universal remote with the receiver for the volume stays a TV remote.
+  const hub = makeHass({}, { entities: { ...h.entities, "remote.hub": { entity_id: "remote.hub", platform: "harmony" } } });
+  hub.states = { ...h.states, "remote.hub": { entity_id: "remote.hub", state: "on", attributes: {} } };
+  assert.doesNotMatch(html(newCard({ entity: "remote.hub", media_player: "media_player.cinema_receiver" }, hub)), /class="rc-avr-screen"/);
 });
 
 test("illustrated header: the screen and the icon follow the state, the box follows the integration, day or night", () => {

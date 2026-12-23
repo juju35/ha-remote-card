@@ -182,8 +182,9 @@ export const isNight = (hass, config) => {
   return !!hass?.themes?.darkMode;
 };
 
-// An AV receiver: by its integration, else by its media player's device class (Onkyo, MusicCast, HEOS…).
-export const isReceiver = (hass, ctx) => !!INTEGRATIONS[ctx.integration]?.receiver || (ctx.integration === "generic" && hass?.states?.[ctx.mp]?.attributes?.device_class === "receiver");
+// An AV receiver: by its integration, else by the device class of a media player alone (Onkyo, MusicCast,
+// HEOS…): with a remote (Harmony, Broadlink…), the receiver may only be the TV's sound.
+export const isReceiver = (hass, ctx) => !!INTEGRATIONS[ctx.integration]?.receiver || (ctx.integration === "generic" && !ctx.remote && hass?.states?.[ctx.mp]?.attributes?.device_class === "receiver");
 
 // The device drawn next to the TV, from the integration and the device's model: [box, remote].
 export const sceneDevice = (ctx, receiver) => {
