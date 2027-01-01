@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Jobb felső gomb, amely a mini kártyát a teljes távirányítóvá nyitja és vissza",
   zoom_in: "Teljes távirányító megjelenítése",
   zoom_out: "Kompakt kártya megjelenítése",
+  animations: "Animációk",
   illustration: "Illusztrált fejléc",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

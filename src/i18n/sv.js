@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Knapp uppe till höger som fäller ut minikortet till hela fjärrkontrollen och tillbaka",
   zoom_in: "Visa hela fjärrkontrollen",
   zoom_out: "Visa det kompakta kortet",
+  animations: "Animationer",
   illustration: "Illustrerad rubrik",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt (följer temat)",

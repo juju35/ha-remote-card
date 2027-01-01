@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Knap øverst til højre, der folder minikortet ud til den fulde fjernbetjening og tilbage",
   zoom_in: "Vis den fulde fjernbetjening",
   zoom_out: "Vis det kompakte kort",
+  animations: "Animationer",
   illustration: "Illustreret overskrift",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatisk (følger temaet)",

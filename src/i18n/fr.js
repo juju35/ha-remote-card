@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Bouton en haut à droite qui déplie la mini-carte en télécommande complète et inversement",
   zoom_in: "Afficher la télécommande complète",
   zoom_out: "Afficher la carte compacte",
+  animations: "Animations",
   illustration: "En-tête illustré",
   illustration_theme: "Thème de l'illustration",
   theme_auto: "Automatique (suit le thème)",

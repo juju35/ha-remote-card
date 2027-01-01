@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Dugme gore desno koje otvara mini karticu u pun daljinski i nazad",
   zoom_in: "Prikaži pun daljinski",
   zoom_out: "Prikaži kompaktnu karticu",
+  animations: "Animacije",
   illustration: "Ilustrovano zaglavlje",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Automatski (prati temu)",

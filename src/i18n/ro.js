@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Buton din dreapta sus care desfășoară mini cardul în telecomanda completă și înapoi",
   zoom_in: "Afișează telecomanda completă",
   zoom_out: "Afișează cardul compact",
+  animations: "Animații",
   illustration: "Antet ilustrat",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

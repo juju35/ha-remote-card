@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Botão no canto superior direito que abre o mini cartão no comando completo e vice-versa",
   zoom_in: "Mostrar o comando completo",
   zoom_out: "Mostrar o cartão compacto",
+  animations: "Animações",
   illustration: "Cabeçalho ilustrado",
   illustration_theme: "Tema da ilustração",
   theme_auto: "Automático (segue o tema)",

@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Poga augšējā labajā stūrī, kas izvērš mini karti pilnā pultī un atpakaļ",
   zoom_in: "Rādīt pilno pulti",
   zoom_out: "Rādīt kompakto karti",
+  animations: "Animācijas",
   illustration: "Ilustrēta galvene",
   illustration_theme: "Ilustrācijas motīvs",
   theme_auto: "Automātiski (seko tēmai)",
