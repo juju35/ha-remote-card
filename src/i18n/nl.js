@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Knop rechtsboven die de minikaart uitklapt tot de volledige afstandsbediening en terug",
   zoom_in: "Volledige afstandsbediening tonen",
   zoom_out: "Compacte kaart tonen",
+  animations: "Animaties",
   illustration: "Geïllustreerde koptekst",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch (volgt het thema)",

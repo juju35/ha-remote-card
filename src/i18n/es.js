@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Botón arriba a la derecha que despliega la minitarjeta en el mando completo y viceversa",
   zoom_in: "Mostrar el mando completo",
   zoom_out: "Mostrar la tarjeta compacta",
+  animations: "Animaciones",
   illustration: "Encabezado ilustrado",
   illustration_theme: "Tema de la ilustración",
   theme_auto: "Automático (sigue el tema)",

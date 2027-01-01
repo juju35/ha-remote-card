@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Pulsante in alto a destra che apre la mini scheda nel telecomando completo e viceversa",
   zoom_in: "Mostra il telecomando completo",
   zoom_out: "Mostra la scheda compatta",
+  animations: "Animazioni",
   illustration: "Intestazione illustrata",
   illustration_theme: "Tema dell'illustrazione",
   theme_auto: "Automatico (segue il tema)",

@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Tlačítko vpravo nahoře, které rozbalí minikartu na úplný ovladač a zpět",
   zoom_in: "Zobrazit úplný ovladač",
   zoom_out: "Zobrazit kompaktní kartu",
+  animations: "Animace",
   illustration: "Ilustrované záhlaví",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",

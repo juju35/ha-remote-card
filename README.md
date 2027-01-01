@@ -187,6 +187,7 @@ zoom: true
 | `integration` | both | Detected | Forces the key mapping: `apple_tv`, `androidtv_remote`, `philips_js`, `samsungtv`, `webostv`, `roku`, `androidtv`, `freebox_player`, `kodi`, `denonavr`, `denonavr_plus`, `yamaha` or `generic` (media player only) |
 | `title` | both | Device name | Card title |
 | `illustration` | both | `true` | Illustrated header: a living room with the TV, the integration's box and remote on a shelf; the screen shows the state (off, home screen, what is playing, paused). `false` keeps the classic header |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `day`, `night`, or `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme) |
 | `show_title` | both | `true` | Show the title in the header |
 | `show_subtitle` | both | `true` | Show what is playing (or the state) under the title, and the progress bar |

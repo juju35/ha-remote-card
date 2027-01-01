@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Button at the top right that unfolds the mini card into the full remote and back",
   zoom_in: "Show the full remote",
   zoom_out: "Show the compact card",
+  animations: "Animations",
   illustration: "Illustrated header",
   illustration_theme: "Illustration theme",
   theme_auto: "Automatic (follows the theme)",

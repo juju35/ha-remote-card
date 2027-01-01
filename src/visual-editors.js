@@ -33,6 +33,7 @@ export const LANGUAGES = [
 // [name, default] of the switches of the full card's editor.
 export const TOGGLES = [
   ["illustration", true],
+  ["animations", true],
   ["show_title", true],
   ["show_subtitle", true],
   ["show_power", true],

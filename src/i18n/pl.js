@@ -60,6 +60,7 @@ export default {
   zoom_helper: "Przycisk w prawym górnym rogu rozwijający minikartę do pełnego pilota i z powrotem",
   zoom_in: "Pokaż pełnego pilota",
   zoom_out: "Pokaż kompaktową kartę",
+  animations: "Animacje",
   illustration: "Ilustrowany nagłówek",
   illustration_theme: "Motyw ilustracji",
   theme_auto: "Automatycznie (według motywu)",
