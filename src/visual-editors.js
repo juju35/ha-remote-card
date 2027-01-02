@@ -45,6 +45,7 @@ export const TOGGLES = [
   ["haptic", true],
   ["repeat", true],
   ["swipe", false],
+  ["compare_power", false],
 ];
 
 // The illustration's day / night choice; "auto" follows Home Assistant's theme alone (night with a dark theme).
@@ -102,7 +103,7 @@ export class RemoteCardEditor extends HTMLElement {
     const defaults = { ...Object.fromEntries(toggles), illustration_theme: "auto" };
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeHelper = (s) => (["entity", "media_player", "swipe", "zoom"].includes(s.name) ? t(this._hass, this._config, `${s.name}_helper`) : undefined);
+      this._form.computeHelper = (s) => (["entity", "media_player", "swipe", "compare_power", "zoom"].includes(s.name) ? t(this._hass, this._config, `${s.name}_helper`) : undefined);
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
         this._config = cleanConfig(ev.detail.value, defaults);

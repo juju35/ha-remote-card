@@ -184,6 +184,7 @@ zoom: true
 |---|---|---|---|
 | `entity` | both | First TV remote | `remote` entity of the TV or box (or its `media_player` when it has no remote) |
 | `media_player` | both | Same device | Media player shown (what is playing, sources, volume, power state); found on the remote's device when left out |
+| `compare_power` | both | `false` | When the remote and the media player say opposite things of the power (one on, the other off or on standby), the status is *States differ* and the full view tells both. For two entities of the same device only. An unavailable or unknown entity says nothing, and no command is sent |
 | `integration` | both | Detected | Forces the key mapping: `apple_tv`, `androidtv_remote`, `philips_js`, `samsungtv`, `webostv`, `roku`, `androidtv`, `freebox_player`, `kodi`, `denonavr`, `denonavr_plus`, `yamaha` or `generic` (media player only) |
 | `title` | both | Device name | Card title |
 | `illustration` | both | `true` | Illustrated header: a living room with the TV, the integration's box and remote on a shelf; the screen shows the state (off, home screen, what is playing, paused). `false` keeps the classic header |

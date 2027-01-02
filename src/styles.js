@@ -85,6 +85,9 @@ export const BASE_STYLE = `
           background: color-mix(in srgb, var(--c) 15%, transparent); color: color-mix(in srgb, var(--c) 40%, var(--primary-text-color)); }
   .pill .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: none; }
+  .differs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; padding: 10px 12px 0; font-size: 13px; }
+  .differs > div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--primary-text-color) 5%, transparent); }
+  .differs span { color: var(--secondary-text-color); } .differs b { font-weight: 600; }
   .pill.off { --c: var(--rc-idle); } .pill.warn { --c: var(--warning-color, #ffa600); } .pill.alert { --c: var(--error-color, #db4437); }
   @container rc-card (max-width: 200px) { .pill { padding: 4px; } .pill .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
   .zoom { all: unset; box-sizing: border-box; flex: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%;

@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 import { ICONS } from "./core.js";
 import { DPAD, F, INTEGRATIONS, OFF_STATES, REPEATABLE, REPEAT_DELAY_MS, REPEAT_EVERY_MS, SWIPE_PX, logoOf } from "./integrations.js";
-import { BANNER_STYLE, available, esc, firstEntity, isNight, isReceiver, keySpec, morph, progress, resolve, sceneDevice, sceneSvg, serviceCall, stateKey, supports, svgIcon, t, textWidth } from "./helpers.js";
+import { BANNER_STYLE, available, esc, firstEntity, isNight, isReceiver, keySpec, morph, progress, resolve, sceneDevice, sceneSvg, serviceCall, stateKey, supports, svgIcon, t, textWidth, powerDiffers } from "./helpers.js";
 import { BASE_STYLE, FULL_STYLE, MINI_STYLE, sameDeps, watchOutside } from "./styles.js";
 
 export let rcUid = 0;
@@ -330,13 +330,17 @@ export class RemoteCard extends HTMLElement {
     const a = (on && mpState?.attributes) || {};
     const episode = a.media_season && a.media_episode ? `S${a.media_season} · E${a.media_episode}` : "";
     const st = mpState?.state;
+    const remote = this._hass.states[ctx.remote];
+    const differs = this._config.compare_power === true && powerDiffers(remote, mpState);
     return {
       known: !!s,
       on,
+      // `compare_power` (#38): what each of the two says, when they say opposite things. Nothing is sent.
+      differs: differs ? [remote, mpState].map((x) => this._t(`state_${stateKey(x)}`)) : null,
       paused: on && st === "paused",
       buffering: on && st === "buffering",
       // The icon's colour: blue on, grey off, amber buffering, red unavailable.
-      status: s?.state === "unavailable" ? "alert" : on && st === "buffering" ? "warn" : on ? "" : "off",
+      status: s?.state === "unavailable" ? "alert" : differs || (on && st === "buffering") ? "warn" : on ? "" : "off",
       // The picture's state: playing (the screen pans, the TV's light breathes), paused, on, off, unavailable.
       scene: s?.state === "unavailable" ? "alert" : !on ? "off" : st === "playing" ? "play" : st === "paused" ? "pause" : st === "buffering" ? "buffer" : "on",
       state: this._t(`state_${k}`),
@@ -378,7 +382,8 @@ export class RemoteCard extends HTMLElement {
     const badge = logo ? `<span class="brand-badge" title="${esc(INTEGRATIONS[ctx.integration].name)}"><img src="${logo}" alt=""></span>` : "";
     const icon = `<span class="type-icon${m.status ? ` ${m.status}` : ""}">${svgIcon(isReceiver(this._hass, ctx) ? ICONS.receiver : ICONS.tv)}${badge}</span>`;
     // The status pill right after the title, in the icon's colour.
-    const pill = m.known ? `<span class="pill ${m.status || "on"}" title="${esc(m.state)}"><span class="dot"></span><span class="t">${esc(m.state)}</span></span>` : "";
+    const state = m.differs ? this._t("states_differ") : m.state;
+    const pill = m.known ? `<span class="pill ${m.status || "on"}" title="${esc(state)}"><span class="dot"></span><span class="t">${esc(state)}</span></span>` : "";
     const titles = `<div class="titles"${more}>
           <div class="trow">${this._show("show_title") ? `<div class="name">${esc(this._name(ctx))}</div>` : ""}${pill}</div>
           ${sub && this._show("show_subtitle") ? `<div class="sub" title="${sub.replace(/<[^>]*>/g, "").trim()}">${sub}</div>` : ""}
@@ -525,6 +530,7 @@ export class RemoteCard extends HTMLElement {
     return `<style>${BASE_STYLE}${FULL_STYLE}${this._bannerStyle()}</style>
       <ha-card${this._hass.themes?.darkMode ? ' class="dark"' : ""}>
         ${this._header(ctx, m, sub ? `${m.on ? this._eq(m) : ""}<span>${esc(sub)}</span>` : "")}
+        ${m.differs ? `<div class="differs" data-k="differs">${["entity", "media_player"].map((k, i) => `<div><span>${esc(this._t(k))}</span><b>${esc(m.differs[i])}</b></div>`).join("")}</div>` : ""}
         ${m.progress && this._show("show_subtitle") ? `<div class="progress" data-k="progress">${this._track(m.progress)}</div>` : ""}
         <div class="content">
           ${this._dpad(ctx)}
