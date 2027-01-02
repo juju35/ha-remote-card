@@ -149,6 +149,14 @@ export const serviceCall = (spec, remote, mp, states) => {
   return null;
 };
 
+// Whether the remote and the player, both reachable, tell opposite things of the power of their device. An entity that is
+// unavailable, unknown or missing tells nothing.
+export const powerDiffers = (remote, player) => {
+  const on = (s) => (!s || ["unavailable", "unknown"].includes(s.state) ? null : !OFF_STATES.has(s.state));
+  const [a, b] = [on(remote), on(player)];
+  return a !== null && b !== null && a !== b;
+};
+
 export const stateKey = (s) => {
   if (!s) return "unknown";
   const k = String(s.state);

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **`compare_power`** (off by default): when the remote and the media player disagree on the power, the status is *States differ* and the full view tells what each says. In YAML and in the visual editor, for both cards.
+
 ## 1.5.0 - 2027-01-01
 
 ### Features

@@ -392,6 +392,25 @@ test("the mini card shows power, now playing, play / pause and volume; its detai
   assert.doesNotMatch(html(newCard({ entity: "remote.living_room_apple_tv", zoom: false }, h, rc.RemoteMiniCard)), /data-action="zoom"/);
 });
 
+test("compare_power: a remote and a player that disagree are told apart from an unavailable one (#38)", () => {
+  const ids = ["remote.living_room_apple_tv", "media_player.living_room_apple_tv"];
+  const out = (remote, player, config = { compare_power: true }, Card = rc.RemoteMiniCard) => {
+    const h = makeHass({ [ids[0]]: { state: remote }, [ids[1]]: { state: player } });
+    const shown = html(newCard({ entity: ids[0], media_player: ids[1], ...config }, h, Card));
+    assert.equal(h.calls.length, 0);
+    return shown;
+  };
+  const pill = (s) => s.match(/class="pill ([a-z]+)"[^>]*>.*?class="t">([^<]*)</).slice(1).join(" ");
+  assert.equal(pill(out("off", "playing")), "warn States differ");
+  assert.equal(pill(out("on", "off")), "warn States differ");
+  assert.equal(pill(out("on", "standby")), "warn States differ");
+  assert.equal(pill(out("on", "playing")), "on Playing");
+  assert.equal(pill(out("unavailable", "playing")), "on Playing");
+  assert.equal(pill(out("on", "unavailable")), "alert Unavailable");
+  assert.equal(pill(out("off", "playing", {})), "on Playing", "off by default");
+  assert.match(out("off", "playing", undefined, rc.RemoteCard), /<span>Remote<\/span><b>Off<\/b>.*<span>Media player<\/span><b>Playing<\/b>/);
+});
+
 test("the editors keep the YAML minimal; the mini card's editor has the full card's options and the detail button", () => {
   assert.deepEqual(plain(rc.cleanConfig({ type: "custom:remote-card", entity: "remote.x", title: "", show_title: true, swipe: false, haptic: false }, { show_title: true, swipe: false, haptic: true })), {
     type: "custom:remote-card",
